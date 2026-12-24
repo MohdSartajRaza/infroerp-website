@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +10,8 @@ import publicRoutes from './routes/public.js';
 import adminRoutes from './routes/admin.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+// Local development reads server/.env. On hosting, the panel's environment variables are used.
+dotenv.config({ path: path.join(__dirname, '../.env') });
 const app = express();
 const PORT = Number(process.env.PORT || 5000);
 

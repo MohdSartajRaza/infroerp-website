@@ -20,24 +20,16 @@ Marketing website for InfroERP by Infrobyte.
 You need Node.js 18 or newer and MySQL.
 
 ```bash
-# 1. Create an empty database
 mysql -u root -p -e "CREATE DATABASE infroerp CHARACTER SET utf8mb4"
-
-# 2. Configure the server
-cp server/.env.example server/.env
-#    then edit server/.env: DB_ values, JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD
-
-# 3. Install everything
-npm run install:all
-
-# 4. Start the API (creates tables, the admin account and starter blog posts)
-npm run dev:server
-
-# 5. In a second terminal, start the React app
-npm run dev:client
+cp server/.env.example server/.env     # then fill in the values
+npm install
+npm run build                          # builds the React app into client/dist
+npm start
 ```
 
-Open http://localhost:5173. The admin panel is at http://localhost:5173/admin.
+Open http://localhost:5000. The admin panel is at http://localhost:5000/admin.
+
+While editing the front end, run `npm run dev:server` and `npm run dev:client` in two terminals and open http://localhost:5173.
 
 ## Before going live
 
@@ -50,18 +42,17 @@ In the admin panel, replace the sample videos, testimonials and brand partners w
 
 Also complete the Privacy and Terms text in `client/src/pages/Pages.jsx`.
 
-## Deploy (GitHub + Node.js hosting with MySQL)
+## Deploy (GitHub + Hostinger Node.js hosting)
 
-1. Push this folder to a GitHub repository. `.env` is ignored and must never be committed.
-2. On the hosting panel create a MySQL database and user.
-3. Create a Node.js app from the GitHub repository with:
-   - Build command: `npm run build`
-   - Start command: `npm start`
-   - Node version: 18 or newer
-4. Add the environment variables from `server/.env.example` in the hosting panel (`DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `NODE_ENV=production`). The host usually sets `PORT` itself.
-5. Start the app. On first start it creates the tables and your admin login. After you have logged in once, remove `ADMIN_PASSWORD` from the environment variables.
+The built React app (`client/dist`) is committed to the repository, so the host needs no build step.
 
-One Node.js process serves both the API (`/api/...`) and the website, so no separate front-end hosting is needed.
+1. Push this folder to GitHub. `.env` is ignored and must never be committed.
+2. Create a MySQL database and user in the hosting panel.
+3. Add a Node.js website from the repository: framework **Other**, build command **None**, package manager **npm**, output directory empty, entry file `server/src/index.js`.
+4. Add the environment variables from `server/.env.example` (`DB_HOST=127.0.0.1`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `NODE_ENV=production`). Do not set `PORT`.
+5. Deploy. On first start the tables, your admin login and the sample content are created. After the first login, remove `ADMIN_PASSWORD`.
+
+**After changing anything in `client/`**, run `npm run build` on your computer and commit the updated `client/dist` before pushing.
 
 ## API summary
 
